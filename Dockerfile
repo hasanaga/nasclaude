@@ -39,6 +39,16 @@ RUN set -eux; \
       rm -rf /var/lib/apt/lists/*; \
     fi
 
+# Optional FFmpeg (Debian package, includes ffprobe) for audio/video processing.
+# Same reason as Chromium: it cannot be installed in the running container.
+ARG INSTALL_FFMPEG=true
+RUN set -eux; \
+    if [ "$INSTALL_FFMPEG" = "true" ]; then \
+      apt-get update; \
+      apt-get install -y --no-install-recommends ffmpeg; \
+      rm -rf /var/lib/apt/lists/*; \
+    fi
+
 # The node base image ships a "node" user with UID/GID 1000; replace it with ours.
 # HOME lives on the persistent volume.
 RUN set -eux; \

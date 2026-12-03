@@ -8,6 +8,7 @@ services:
         PUID: ${PUID:-1000}
         PGID: ${PGID:-1000}
         INSTALL_CHROMIUM: ${INSTALL_CHROMIUM:-true}
+        INSTALL_FFMPEG: ${INSTALL_FFMPEG:-true}
     image: ${CONTAINER_NAME:-nas-agent}:local
     container_name: ${CONTAINER_NAME:-nas-agent}
     hostname: ${CONTAINER_NAME:-nas-agent}

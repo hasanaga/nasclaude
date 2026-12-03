@@ -6,6 +6,7 @@ A Docker setup that runs AI coding agents on a home NAS and lets you drive them 
 - **Claude Code** in official Remote Control server mode: open and steer sessions from the Claude mobile app or claude.ai/code.
 - **Codex CLI**, **GitHub CLI (`gh`)**, **Cloudflare Wrangler**, **Google Cloud CLI (`gcloud`)** and **Firebase CLI** (the Firebase MCP server can be registered in Claude Code with `FIREBASE_MCP=true`).
 - **Headless Chromium** (Debian package with all libraries and fonts) for screenshots and browser tests, for example `playwright-core` with `executablePath: process.env.CHROME_PATH`. No browser download needed.
+- **FFmpeg** and `ffprobe` (Debian package) for audio and video processing.
 - **tmux**: everything keeps running in the background when you disconnect.
 - **SSH**: key-only, port 2222. Full terminal from Termius, Blink or any SSH client.
 
@@ -248,6 +249,9 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH 
 - The container has no Linux capabilities, so Chromium's own sandbox cannot start: use `--no-sandbox` (Playwright already does this by default).
 - `shm_size: 1gb` in `compose.yaml` prevents crashes from Docker's small default `/dev/shm`.
 - Set `INSTALL_CHROMIUM=false` in `.env` and rebuild to leave it out (saves about 350 MB).
+
+## FFmpeg
+The image includes `ffmpeg` and `ffprobe` from Debian at `/usr/bin`, for example `ffmpeg -i input.mov -c:v libx264 output.mp4`. Like Chromium, it is part of the image because packages cannot be installed in the running container. Set `INSTALL_FFMPEG=false` in `.env` and rebuild to leave it out.
 
 ## Troubleshooting
 - **`ERROR: cannot write to /data ...` or `mkdir: cannot create directory '/data'`:** usually a wrong `PGID` in `.env`. Check with `id` on the NAS (on UGOS usually `PGID=10`), then run `docker compose up -d --build`. If that does not help, check the folder's owner and permissions.
